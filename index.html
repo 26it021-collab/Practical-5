@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CityCare Hospital - Patient Registration</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="page-bg" aria-hidden="true"></div>
+
+    <main class="container">
+        <header class="card-header">
+            <div class="brand-row">
+                <div class="brand-logo" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 6v12M6 12h12" />
+                    </svg>
+                </div>
+                <div class="brand-text">
+                    <h1>CityCare Hospital</h1>
+                    <span class="brand-badge">Patient Portal</span>
+                </div>
+            </div>
+            <h2>New Patient Registration</h2>
+            <p class="subtitle">Please complete the intake form below with accurate personal and medical details.</p>
+        </header>
+
+        <form id="registrationForm" novalidate>
+            <section class="form-section">
+                <div class="section-header">
+                    <span class="section-step">1</span>
+                    <div>
+                        <h3>Personal Information</h3>
+                        <p>Basic identity and contact details for your hospital record.</p>
+                    </div>
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-group full-width">
+                        <label for="fullName">Full Name <span class="required">*</span></label>
+                        <input type="text" id="fullName" placeholder="e.g. Aarav Sharma" maxlength="50" autocomplete="name" required>
+                        <span class="error" id="nameError" role="alert"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address <span class="required">*</span></label>
+                        <input type="email" id="email" placeholder="example@email.com" maxlength="100" autocomplete="email" required>
+                        <span class="error" id="emailError" role="alert"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="mobile">Mobile Number <span class="required">*</span></label>
+                        <div class="input-prefix-wrap">
+                            <span class="input-prefix">+91</span>
+                            <input type="tel" id="mobile" placeholder="10-digit mobile number" maxlength="10" inputmode="numeric" autocomplete="tel-national" required>
+                        </div>
+                        <span class="error" id="mobileError" role="alert"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="dob">Date of Birth <span class="required">*</span></label>
+                        <input type="date" id="dob" required>
+                        <span class="error" id="dobError" role="alert"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="bloodGroup">Blood Group <span class="required">*</span></label>
+                        <div class="select-wrap">
+                            <select id="bloodGroup" required>
+                                <option value="">Select Blood Group</option>
+                                <option>A+</option>
+                                <option>A-</option>
+                                <option>B+</option>
+                                <option>B-</option>
+                                <option>AB+</option>
+                                <option>AB-</option>
+                                <option>O+</option>
+                                <option>O-</option>
+                            </select>
+                        </div>
+                        <span class="error" id="bloodError" role="alert"></span>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label>Gender <span class="required">*</span></label>
+                        <div class="radio-group" role="radiogroup" aria-label="Gender">
+                            <label class="radio-pill">
+                                <input type="radio" name="gender" value="Male">
+                                <span>Male</span>
+                            </label>
+                            <label class="radio-pill">
+                                <input type="radio" name="gender" value="Female">
+                                <span>Female</span>
+                            </label>
+                            <label class="radio-pill">
+                                <input type="radio" name="gender" value="Other">
+                                <span>Other</span>
+                            </label>
+                        </div>
+                        <span class="error" id="genderError" role="alert"></span>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="address">Residential Address <span class="required">*</span></label>
+                        <textarea id="address" rows="3" placeholder="House/Flat No., Street, City, State, PIN Code" maxlength="200" autocomplete="street-address" required></textarea>
+                        <div class="field-meta">
+                            <span class="error" id="addressError" role="alert"></span>
+                            <span class="char-count" id="addressCount">0 / 200</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="form-section">
+                <div class="section-header">
+                    <span class="section-step">2</span>
+                    <div>
+                        <h3>Account Security</h3>
+                        <p>Create a strong password to protect your patient portal access.</p>
+                    </div>
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="password">Password <span class="required">*</span></label>
+                        <div class="password-wrap">
+                            <input type="password" id="password" placeholder="8–30 characters" minlength="8" maxlength="30" autocomplete="new-password" required>
+                            <button type="button" class="toggle-password" data-target="password" aria-label="Show password">
+                                <svg class="eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                    <circle cx="12" cy="12" r="3"/>
+                                </svg>
+                                <svg class="eye-closed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" hidden>
+                                    <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
+                                    <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
+                                    <line x1="1" y1="1" x2="23" y2="23"/>
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="strength-meter" id="strengthMeter" hidden>
+                            <div class="strength-track">
+                                <div class="strength-fill" id="strengthFill"></div>
+                            </div>
+                        </div>
+                        <div class="strength" id="passwordStrength"></div>
+                        <span class="error" id="passwordError" role="alert"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirm Password <span class="required">*</span></label>
+                        <div class="password-wrap">
+                            <input type="password" id="confirmPassword" placeholder="Re-enter password" autocomplete="new-password" required>
+                            <button type="button" class="toggle-password" data-target="confirmPassword" aria-label="Show confirm password">
+                                <svg class="eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                    <circle cx="12" cy="12" r="3"/>
+                                </svg>
+                                <svg class="eye-closed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" hidden>
+                                    <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
+                                    <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
+                                    <line x1="1" y1="1" x2="23" y2="23"/>
+                                </svg>
+                            </button>
+                        </div>
+                        <span class="error" id="confirmPasswordError" role="alert"></span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="form-section">
+                <div class="section-header">
+                    <span class="section-step">3</span>
+                    <div>
+                        <h3>Identity Verification &amp; Consent</h3>
+                        <p>Optional government ID upload and declaration before submitting.</p>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="document">Upload ID Proof <span class="optional">(Optional)</span></label>
+                    <div class="file-dropzone" id="fileDropzone">
+                        <input type="file" id="document" accept=".jpg,.jpeg,.png,.pdf">
+                        <div class="file-dropzone-content" id="filePrompt">
+                            <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                <polyline points="17 8 12 3 7 8"/>
+                                <line x1="12" y1="3" x2="12" y2="15"/>
+                            </svg>
+                            <p class="drop-title"><strong>Click to upload</strong> or drag and drop</p>
+                            <p class="drop-hint">JPG, PNG, or PDF (Max 5 MB)</p>
+                        </div>
+                        <div class="file-selected" id="fileSelected" hidden>
+                            <span class="file-badge" id="fileNameDisplay"></span>
+                            <button type="button" class="clear-file-btn" id="clearFileBtn" aria-label="Remove uploaded file">Remove</button>
+                        </div>
+                    </div>
+                    <span class="error" id="fileError" role="alert"></span>
+                </div>
+
+                <div class="form-group checkbox-card">
+                    <label class="checkbox-group" for="terms">
+                        <input type="checkbox" id="terms">
+                        <span>I confirm that all information provided in this registration form is accurate and true to the best of my knowledge.</span>
+                    </label>
+                    <span class="error" id="termsError" role="alert"></span>
+                </div>
+            </section>
+
+            <div class="form-actions">
+                <button type="reset" class="btn-secondary" id="resetBtn">Clear Form</button>
+                <button type="submit" class="btn-primary">
+                    <span>Register Patient</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="5" y1="12" x2="19" y2="12"/>
+                        <polyline points="12 5 19 12 12 19"/>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="success-message" id="successMessage" role="status" aria-live="polite"></div>
+        </form>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
